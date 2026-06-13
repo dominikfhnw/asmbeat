@@ -1,0 +1,11 @@
+#!/bin/bash
+set -ue
+trap 'rm -f -- ".asmbeat.tmp"' EXIT
+
+sed '/^[#;]/d' "$1" > ".asmbeat.tmp"
+OUT="$1.elf"
+nasm template.asm -DBEAT="\".asmbeat.tmp\"" -o "$OUT"
+objdump -Mintel -b binary -m i386 -M i386 -D "$OUT" --adjust-vma=0x10000 --start-address=0x10020
+chmod +x "$OUT"
+ls -l "$OUT"
+exit

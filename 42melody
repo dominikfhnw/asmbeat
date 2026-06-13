@@ -1,0 +1,18 @@
+#! asmbeat
+# the 42 melody as asmbeat
+# slight tweaks, as this runs with 48kHz
+#
+# T is the input register (do not modify)
+# output is eax
+# eax, edx and esi are free to use
+#
+# just type `./42melody` to create an ELF file
+
+mov	eax, T
+sar	eax, 14
+and	eax, 42
+
+mov	edx, T
+sar	edx, 5
+
+imul	eax, edx
